@@ -1,116 +1,116 @@
 # voiceink-haas-bridge
 
-macOS の音声入力アプリ [VoiceInk](https://github.com/Beingpax/VoiceInk) から、日本語専用の音声認識モデル [Haas-ja-v1.5](https://huggingface.co/third-intelligence/Haas-ja-v1.5) を使うための小さな中継プログラム。音声も文字も Mac の外へ送らない。
+[VoiceInk](https://github.com/Beingpax/VoiceInk) の音声認識に、日本語特化モデルの [Haas-ja-v1.5](https://huggingface.co/third-intelligence/Haas-ja-v1.5) を使えるようにするツールです。Mac の中で動く小さなサーバーが VoiceInk から録音を受け取り、文字にして返します。
 
-A small local bridge that lets VoiceInk, a macOS dictation app, use Haas-ja-v1.5, a Japanese speech recognition model. Everything runs on your Mac. Includes a tested dictionary of about 100 AI and developer terms. Documentation is in Japanese.
+*A local server that lets VoiceInk (macOS dictation app) use Haas-ja-v1.5, a speech recognition model built for Japanese. Runs entirely on your Mac. Docs are in Japanese.*
 
-> 個人の試作です。VoiceInk と Third Intelligence の公式のものではありません。動作の保証や、問い合わせへの対応は約束できません。
+## 背景
 
-```text
-VoiceInk ──録音──▶ haas-bridge (127.0.0.1:8765) ──▶ Haas-ja-v1.5 (Core ML)
-         ◀──文字──                               ◀── 辞書 words.txt
-```
+VoiceInk をはじめ、オープンソースの音声入力アプリの多くは世界中のユーザーに向けて作られています。日本語で使うときの選択肢は、主に Whisper などの多言語モデルです。Whisper は精度の高いモデルですが、日本語の音声入力に使うと、変換の遅さと誤変換が気になっていました。
 
-- 話し終えてから文字になるまでが速い。M2 Pro で、7秒の録音が約0.1秒、6分22秒の録音が4.2秒
-- 「えー」「あのー」や言い直しを除ける
-- 「クロードコード」を `Claude Code`、「ネクストジェーエス」を `Next.js` と書く辞書が付いている
-- Mac にログインすると自動で起動する
+Haas-ja-v1.5 は日本語専用のモデルです。変換が速く、[開発元の評価](https://huggingface.co/third-intelligence/Haas-ja-v1.5)では、比較したオープンモデルの中で最も高い精度が出ています。ただ、日本語しか扱えないモデルが、世界向けのアプリに標準で入る見込みは高くないと思っています。
 
-## なぜ作ったか
+そこで、VoiceInk のカスタムモデル機能から Haas を呼び出せる仕組みを作り、日本語で VoiceInk を使う人が誰でも試せるように公開しました。
 
-愛用している VoiceInk は、日本語の AI・開発用語をよく書き間違えた。Haas-ja-v1.5 を使いたかったが、VoiceInk が読み込める手元のモデルは Whisper 形式だけだった。
+## できること
 
-選択肢は、Haas を使う別のアプリに乗り換える、アプリを自作する、今のアプリにつなぐ、の3つ。調べると Haas を使う音声入力アプリは既にあり、同じものを作る意味は薄い。VoiceInk には任意の接続先を登録する機能があるので、**足りない部分だけを作ってつなぐ**ことにした。
+- Haas-ja-v1.5 での文字起こし（音声は Mac の外に送りません）
+- 「えー」「あのー」や言い直しの除去
+- 用語の登録（AI・開発用語を約100語、最初から登録済み）
+- ログイン時の自動起動
 
-## 使い方
+M2 Pro の MacBook では、7秒の録音が約0.1秒、6分22秒の録音が約4秒で文字になりました。
 
-Apple シリコン、macOS 15 以降、Xcode Command Line Tools(Swift 6 以降)が必要。ディスクは約10GB空けておく(`run.sh` と自動起動の両方を使うなら約15GB)。
+話している途中の文字表示には対応していません。日本語以外の言語と、約70分を超える録音も扱えません。
+
+## 必要なもの
+
+- Apple シリコンの Mac（macOS 15 以降）
+- Xcode Command Line Tools（Swift 6 以降）
+- VoiceInk（2.21 で動作確認）
+- 約10GBの空き容量
+
+## インストール
 
 ```bash
 git clone https://github.com/yamamonlab/voiceink-haas-bridge.git
 cd voiceink-haas-bridge
-scripts/setup.sh                    # 初回だけ。公式コードとモデル約1.3GBを取得してビルドする
-scripts/autostart.sh on             # 自動起動を付けて、今すぐ起動もする
-.build/release/haas-bridge token    # API Key をクリップボードに入れる
+scripts/setup.sh          # モデル（約1.3GB）の取得とビルド
+scripts/autostart.sh on   # 起動と、自動起動の設定
 ```
 
-自動起動を使わず試すだけなら、`scripts/run.sh` で起動し、Control + C で止める。
+自動起動を設定せずに試す場合は、`scripts/autostart.sh on` の代わりに `scripts/run.sh` を実行してください。Control + C で止まります。
 
-次に VoiceInk で登録する(2.21 で確認)。
+## VoiceInk の設定
 
-1. **AI Models** → **Custom** → **Custom Transcription Models** の ＋ を押し、下の値を入れる
-2. **Test** を押し、成功したら **Add Model** を押す
-3. **Modes** で使うモードを開き、**Transcription** の **Model** に選んで保存する
+API Key をクリップボードにコピーします。
 
-| 欄 | 値 |
+```bash
+.build/release/haas-bridge token
+```
+
+VoiceInk の **AI Models** → **Custom** → **Custom Transcription Models** で ＋ を押し、次の内容を入力します。
+
+| 項目 | 値 |
 |---|---|
-| Display Name | Haas 日本語 |
+| Display Name | Haas 日本語（好きな名前で構いません） |
 | API Endpoint | `http://127.0.0.1:8765/v1/audio/transcriptions` |
-| API Key | クリップボードから貼り付け |
-| Model Name | `haas-ja-v1.5-clean`(「えー」や言い直しを除く)か `haas-ja-v1.5`(言ったとおり) |
+| API Key | コピーしたものを貼り付け |
+| Model Name | `haas-ja-v1.5-clean` |
 
-## 辞書
+**Test** が成功したら **Add Model** で追加し、**Modes** で使うモードの **Model** に選んでください。
 
-`~/Library/Application Support/voiceink-haas-bridge/words.txt` に「表記=読み」を1行ずつ書く。保存すると次の録音から効く。初回は、同梱の [words/dev-ai.txt](words/dev-ai.txt) が入る。VoiceInk の Vocabulary は Haas に届かない。
+「えー」なども含めて話したとおりに書き起こす場合は、Model Name を `haas-ja-v1.5` にします。
+
+## 用語の登録
+
+`~/Library/Application Support/voiceink-haas-bridge/words.txt` に、`表記=読み` の形で1行ずつ書きます。保存すると次の録音から反映されます。
 
 ```text
+Claude Code=クロードコード
 Next.js=ネクストジェーエス、ネクストjs
 ```
 
-作って分かったこと:
+うまく変換されない用語は、実際に出力された文字を読みに足すと直ることがあります。上の例の「ネクストjs」がそれです。
 
-- **読みには、実際に出た形も書く。** 「VS Code」は「vsコード」のように、英字とカナが混ざって出る。カナの読みだけでは直らない。
-- **日常の言葉と同じ読みは入れない。** Cursor(カーソル)や Rust(ラスト)を入れると、ふつうの文まで変わる。RAG は「RAGシステム=ラグシステム」のように組み合わせで入れる。
+「カーソル」（Cursor）や「ラスト」（Rust）のように、普段の会話にも出てくる読みを登録すると、関係のない文まで変わってしまうので注意してください。
 
-効き目は macOS の合成音声で測った。下の数字は `scripts/measure-words.py` で確かめられる。
+VoiceInk 側の辞書（Vocabulary）の内容は Haas には渡りません。
 
-| 測ったもの | 辞書なし | 同梱の辞書 |
-|---|---|---|
-| 用語 101語 × 2文で、正しい表記になった数 | 2 / 202 | **179 / 202** |
-| ふつうの文 28文のうち、意図せず変わった数 | (基準) | 2 |
+最初から入っている用語は [words/dev-ai.txt](words/dev-ai.txt) にあります。macOS の合成音声で101語を2文ずつ読ませたところ、正しい表記になったのは202回中179回でした（登録なしでは2回）。実際の声では結果が変わります。`scripts/measure-words.py` で同じ測定ができます。
 
-変わった2文は「駅前のマック」が Mac に、人名の「ジェイソン」が JSON になったもの。Issue、Python、Grok、Ollama、Perplexity、Dify、Xcode、GitHub Copilot、単独の RAG は、合成音声の2文とも正しくならなかった。
-
-合成音声での結果なので、実際の声での精度を示すものではない。同梱の辞書には、作者の声で出た形も含む。
-
-## 自動起動
-
-ログインすると起動し、約30秒で使えるようになる。落ちた時は自動で起動し直す。
+## 自動起動の管理
 
 ```bash
-scripts/autostart.sh status    # 今の状態
-scripts/autostart.sh off       # 止めて、自動起動も外す
+scripts/autostart.sh status   # 状態の確認
+scripts/autostart.sh off      # 停止と解除
 ```
 
-- 本体とモデルは `~/Library/Application Support/voiceink-haas-bridge/app` に写して使う。コードを直したら、`swift build -c release` の後にもう一度 `on` を実行する。
-- 記録は `~/Library/Logs/voiceink-haas-bridge.log`。
-- メモリは約0.5GB。ディスクは、モデルのほかに macOS が作るキャッシュを約5.6GB使う(`~/Library/Caches/haas-bridge` と `~/Library/Caches/HaasCoreML`)。
+ログインしてから使えるようになるまで30秒ほどかかります。
 
-## できないこと
+本体とモデルは `~/Library/Application Support/voiceink-haas-bridge/app` にコピーされます。コードを変更したときは `swift build -c release` でビルドし、もう一度 `scripts/autostart.sh on` を実行してください。
 
-- 話している途中の表示。VoiceInk の Custom Transcription が対応していない。
-- 日本語以外の認識。
-- 約70分(128 MB)を超える録音。
+メモリは約0.5GB使います。ディスクには、モデルとは別に macOS のキャッシュが約5.6GB作られます。`run.sh` と自動起動を両方使うとキャッシュが増えるので、15GBほど空けておいてください。
 
-## 安全のための決まり
+## プライバシーとセキュリティ
 
-- 127.0.0.1 だけで待ち受け、API Key のない接続と Web ページからの接続を断る。起動確認用の `/health` だけは API Key なしで `ok` を返す。API Key は初回に作り、本人だけが読めるファイルに置く。
-- 話した内容は記録しない。VoiceInk からの録音について画面と記録に出すのは、大きさ、文字数、時間だけ。録音は変換中だけ一時ファイルに置き、すぐ消す。途中で止めた時の残りは、次の起動で消す。
-- 公式コードは `scripts/common.sh` のコミットに固定し、モデルは `scripts/model.sha256` で照合する。
+- サーバーは `127.0.0.1` だけで待ち受けます。文字起こしには API Key が必要で、Web ページからの接続は拒否します。
+- 録音は変換中だけ一時ファイルに置き、終わったら削除します。
+- ログ（`~/Library/Logs/voiceink-haas-bridge.log`）に残るのは、録音のサイズ、文字数、処理時間です。話した内容は残りません。
+- 取得する公式コードのバージョンは固定し、モデルはハッシュ値で確認しています。
 
-## テスト
+## 開発
 
 ```bash
-swift test    # モデルは不要。実際に待ち受けて、VoiceInk と同じ形で送る。先に scripts/setup.sh が要る
+swift test   # scripts/setup.sh の実行後に使えます
 ```
 
-## 作り方と役割
+実装には Claude Code を使っています。
 
-- **山門 樹(yamamonlab)**: 課題の設定、乗り換えも自作もせずつなぐという判断、実際の声での検証、辞書の方針
-- **Claude Code**: 既存アプリの調査、設計、実装、テスト、測定
-
-コミットの作者名が Claude なのは、実装を任せたことを正直に残すため。
+個人で作っている試作品で、VoiceInk や Third Intelligence の公式ツールではありません。サポートはお約束できませんが、不具合や用語の追加は Issue で教えてください。
 
 ## ライセンス
 
-このリポジトリのコードと辞書は [MIT](LICENSE)。Haas-ja-v1.5 と [Haas-ASR](https://github.com/third-intelligence/Haas-ASR) は Apache License 2.0(Third Intelligence)で、ここには含めず、`scripts/setup.sh` が公式の配布元から取得する。VoiceInk のコードは使っていない。
+[MIT License](LICENSE)
+
+Haas-ja-v1.5 と [Haas-ASR](https://github.com/third-intelligence/Haas-ASR) は Third Intelligence が Apache License 2.0 で公開しているものです。このリポジトリには含まれず、セットアップ時に公式の配布元からダウンロードします。
