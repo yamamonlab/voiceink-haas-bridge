@@ -1,0 +1,12 @@
+49a2d989a6e4175513d5714c42ea52c493e2527f946227c92415b1d968b27841  Haas-ja-v1.5-fp16/config.json
+204b6001f3b2e7b7bd0e1092f74b2ce65eac72ba6fb7016ea93a9c59aa74a02a  Haas-ja-v1.5-fp16/decoder.bin
+d19a17a376bfe932cb9667c9bdeda18fd4c4456f271e476f70c021e78a987309  Haas-ja-v1.5-fp16/encoder.mlpackage/Data/com.apple.CoreML/model.mlmodel
+90a686077c009938e203f5c48f3b6889a4b8922805c7f08adc184f615783c4d1  Haas-ja-v1.5-fp16/encoder.mlpackage/Data/com.apple.CoreML/weights/weight.bin
+2fdbb8a16fbdd4e4784342cb1e449ecc98b0f4fa7f3d9b66039597a2305b2d95  Haas-ja-v1.5-fp16/encoder.mlpackage/Manifest.json
+eb5cf9eb93b8038062ebc849b14ec85098abe1c915bc22262be8ad336bcf563a  Haas-ja-v1.5-fp16/mel_filterbank.f32
+6a66c2c694505b41b8987c4885a618e1a32612b43a4935a208a3c9c956b22d02  Haas-ja-v1.5-fp16/mel_window.f32
+a7dcf44e354f716258b2173b34988292e579df5144d865e7123b7ba75e202b00  Haas-ja-v1.5-fp16/speaker.mlpackage/Data/com.apple.CoreML/model.mlmodel
+13a78a7d6f35498948a22c42b857093723566f12e0dbc90566a7abb5ec9c2fe8  Haas-ja-v1.5-fp16/speaker.mlpackage/Data/com.apple.CoreML/weights/weight.bin
+395a8d90764c2cdd295ed10062abe1e2e4c34d3991db6a55884a19a176651a80  Haas-ja-v1.5-fp16/speaker.mlpackage/Manifest.json
+84b89b105a1fad5df41331da14326f3edb80ecb9970a9bda5f1892b5c278a832  Haas-ja-v1.5-fp16/tokenizer.json
+156c91933e9297a962ace483cf6a82af744e973c68ed6087b9b283ea0ed5c0d0  Haas-ja-v1.5-fp16/vocab.json

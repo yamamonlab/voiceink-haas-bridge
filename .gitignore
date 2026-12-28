@@ -1,0 +1,9 @@
+.deps/
+.build/
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+.env
+.env.*
+.claude/

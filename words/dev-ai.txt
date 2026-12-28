@@ -1,0 +1,116 @@
+# 1行に1語。「表記=読み」で書く。読みは「、」で複数書ける。保存すると次の録音から効く。
+# 日常語と同じ読みの語(カーソル、ラスト、キロ、ラグ、ガスなど)は、ふつうの文まで変わるので入れない。
+# 「vsコード」のように、英字とカナが混ざって出る語は、その出方も読みに書く。
+
+# --- Mac と制作の道具 ---
+VoiceInk=ボイスインク
+Mac=マック
+Obsidian=オブシディアン
+Remotion=リモーション
+HyperFrames=ハイパーフレームズ、ハイパーフレーム
+Irodori=イロドリティーティーエス、彩りtts
+VOICEVOX=ボイスボックス
+OrbStack=オーブスタック
+T3 Code=ティースリーコード、t3コード
+
+# --- AIの会社、モデル、サービス ---
+Claude Code=クロードコード
+Claude=クロード
+Claude Opus=クロードオーパス
+Claude Sonnet=クロードソネット
+Claude Haiku=クロードハイク、クロード俳句
+Claude Fable=クロードフェイブル
+Anthropic=アンソロピック
+Codex=コーデックス
+OpenAI=オープンエーアイ
+ChatGPT=チャットジーピーティー
+GPT=ジーピーティー
+Gemini=ジェミニ
+Antigravity=アンチグラビティ
+NotebookLM=ノートブックエルエム
+Nano Banana=ナノバナナ
+Grok=グロック
+Devin=デビン
+Perplexity=パープレキシティ、アブレシティ
+GitHub Copilot=ギットハブコパイロット、ギターハブコパイロット
+Copilot=コパイロット
+DeepSeek=ディープシーク
+Qwen=クウェン
+Llama=ラマスリー
+Mistral=ミストラル
+Midjourney=ミッドジャーニー
+Stable Diffusion=ステーブルディフュージョン
+ComfyUI=コンフィーユーアイ
+Suno=スーノ
+ElevenLabs=イレブンラボ、イレブンラブズ
+Whisper=ウィスパー
+Hugging Face=ハギングフェイス
+Ollama=オラマ、オーラマ
+LM Studio=エルエムスタジオ、lmスタジオ
+Dify=ディファイ、ディフィー、ディフィ
+n8n=エヌエイトエヌ
+OpenRouter=オープンルーター
+
+# --- AIの用語 ---
+LLM=エルエルエム
+MCP=エムシーピー
+RAG=アールエージー
+AGENTS.md=エージェンツエムディー、エージェンツmd
+CLAUDE.md=クロードエムディー、クロードmd
+
+# --- 開発の道具とサービス ---
+GitHub=ギットハブ、ギターハブ
+GitHub Actions=ギットハブアクションズ
+Git=ギット
+Issue=イシュー
+Cloudflare=クラウドフレア
+Cloudflare Workers=クラウドフレアワーカーズ
+Cloudflare Pages=クラウドフレアページズ
+Wrangler=ラングラー
+Vercel=バーセル
+Supabase=スーパベース
+Firebase=ファイヤーベース
+AWS=エーダブリューエス
+Google Apps Script=グーグルアップススクリプト、グーグルアップスクリプト、googleアップススクリプト
+Google Colab=グーグルコラボ、googleコラボ
+Docker=ドッカー
+VS Code=ブイエスコード、vsコード
+Xcode=エックスコード
+Homebrew=ホームブリュー
+Playwright=プレイライト
+Figma=フィグマ
+Canva=キャンバ
+Notion=ノーション
+Slack=スラック
+Discord=ディスコード
+Zapier=ザピアー
+
+# --- 言語と部品 ---
+TypeScript=タイプスクリプト
+JavaScript=ジャバスクリプト
+Python=パイソン、アイソン
+Swift=スイフト
+React=リアクト
+Next.js=ネクストジェーエス、ネクストjs
+Node.js=ノードジェーエス、ノードjs
+Tailwind CSS=テイルウィンドシーエスエス、テイルウィンドcss
+Tailwind=テイルウィンド
+Svelte=スベルト
+npm=エヌピーエム
+pnpm=ピーエヌピーエム、dnbm、bnpm
+JSON=ジェイソン
+YAML=ヤムル
+Markdown=マークダウン
+README=リードミー
+API=エーピーアイ
+CLI=シーエルアイ
+SDK=エスディーケー
+CI=シーアイ
+OSS=オーエスエス
+worktree=ワークツリー
+
+# --- RAG(「ラグ」だけだと遅延の意味と区別できないので、組み合わせで登録する) ---
+RAGシステム=ラグシステム
+RAGパイプライン=ラグパイプライン
+RAG検索=ラグ検索
+RAG構成=ラグ構成
