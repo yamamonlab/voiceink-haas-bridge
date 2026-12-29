@@ -19,7 +19,7 @@ Haas-ja-v1.5 は日本語専用のモデルです。変換が速く、[開発元
 - 用語の登録（AI・開発用語を約100語、最初から登録済み）
 - ログイン時の自動起動
 
-M2 Pro の MacBook では、7秒の録音が約0.1秒、6分22秒の録音が約4秒で文字になりました。
+M2 Pro の MacBook では、8秒の録音が約0.14秒、6分22秒の録音が約4秒で文字になりました。
 
 話している途中の文字表示には対応していません。日本語以外の言語と、約70分を超える録音も扱えません。
 
@@ -77,7 +77,7 @@ Next.js=ネクストジェーエス、ネクストjs
 
 VoiceInk 側の辞書（Vocabulary）の内容は Haas には渡りません。
 
-最初から入っている用語は [words/dev-ai.txt](words/dev-ai.txt) にあります。macOS の合成音声で101語を2文ずつ読ませたところ、正しい表記になったのは202回中179回でした（登録なしでは2回）。実際の声では結果が変わります。`scripts/measure-words.py` で同じ測定ができます。
+最初から入っている用語は [words/dev-ai.txt](words/dev-ai.txt) にあります。macOS の合成音声で101語を2文ずつ読ませたところ、正しい表記になったのは202回中179回でした（登録なしでは2回）。実際の声では結果が変わります。一度起動したあとなら、`scripts/measure-words.py` で同じ測定ができます。
 
 ## 自動起動の管理
 
@@ -88,7 +88,7 @@ scripts/autostart.sh off      # 停止と解除
 
 ログインしてから使えるようになるまで30秒ほどかかります。
 
-本体とモデルは `~/Library/Application Support/voiceink-haas-bridge/app` にコピーされます。コードを変更したときは `swift build -c release` でビルドし、もう一度 `scripts/autostart.sh on` を実行してください。
+本体とモデルは `~/Library/Application Support/voiceink-haas-bridge/app` にコピーされます。コードを変更したときは `swift build -c release` でビルドし、もう一度 `scripts/autostart.sh on` を実行してください。古い変換済みデータも、このときに消えます。`run.sh` だけで使っている場合は、更新後に `~/Library/Caches/haas-bridge` を消してください（次の起動で作り直されます）。
 
 メモリは約0.5GB使います。ディスクは、モデル（約1.3GB）、macOS が作る変換済みデータ（約1.2GB）、ビルド結果（約0.6GB）を合わせて約3GBです。
 
