@@ -4,4 +4,5 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source scripts/common.sh
 place_words
-exec .build/release/haas-bridge serve --model "$HAAS_MODEL_ROOT/Haas-ja-v1.5-fp16" "$@"
+place_model
+exec .build/release/haas-bridge serve --model "$APP_MODEL" "$@"

@@ -16,14 +16,13 @@ CARRIERS = ["昨日から{}を使っています。", "次は{}について調�
 
 
 def model_directory():
-    # 自動起動に使っているモデルがあれば、それを使う。macOS のキャッシュを二重に作らずに済む。
+    # お試しや自動起動と同じモデルを使う。macOS の変換済みデータを二重に作らずに済む。
     installed = Path.home() / "Library/Application Support/voiceink-haas-bridge/app/models"
     revision = re.search(r"HAAS_MODEL_REVISION=(\w+)", (ROOT / "scripts/common.sh").read_text())[1]
-    for root in (installed, ROOT / ".deps/models"):
-        model = root / revision / "Haas-ja-v1.5-fp16"
-        if model.is_dir():
-            return model
-    sys.exit("モデルがありません。先に scripts/setup.sh を実行してください")
+    model = installed / revision / "Haas-ja-v1.5-fp16"
+    if not model.is_dir():
+        sys.exit("モデルがありません。先に scripts/run.sh か scripts/autostart.sh on を実行してください")
+    return model
 
 
 def speak(text, path):

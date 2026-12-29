@@ -8,8 +8,6 @@ source scripts/common.sh
 label=io.yamamonlab.voiceink-haas-bridge
 domain="gui/$(id -u)"
 plist="$HOME/Library/LaunchAgents/$label.plist"
-app="$DATA_DIR/app"
-model="$app/models/$HAAS_MODEL_REVISION"
 log="$HOME/Library/Logs/voiceink-haas-bridge.log"
 port=8765
 
@@ -33,25 +31,19 @@ on)
     exit 1
   fi
   place_words
-  mkdir -p "$app/models" "$HOME/Library/LaunchAgents"
-  chmod 700 "$app"
-  if [[ ! -d "$model" ]]; then
-    # 途中で止まっても、中途半端なモデルを使わない。APFS では容量をほとんど増やさずに写せる。
-    partial="$(mktemp -d "$app/models/partial.XXXXXX")"
-    cp -cR "$HAAS_MODEL_ROOT/Haas-ja-v1.5-fp16" "$partial/"
-    sums="$PWD/scripts/model.sha256"
-    (cd "$partial" && shasum -a 256 -c "$sums" >/dev/null)
-    mv "$partial" "$model"
-  fi
+  place_model
+  mkdir -p "$HOME/Library/LaunchAgents"
+  # 前の版や、更新前の macOS が作った変換済みデータを残さない。次の起動で作り直される。
+  rm -rf "$HOME/Library/Caches/haas-bridge/com.apple.e5rt.e5bundlecache"
   # 上書きすると macOS が署名の不一致で止めることがあるので、別名で置いてから差し替える。
-  cp .build/release/haas-bridge "$app/haas-bridge.new"
-  mv -f "$app/haas-bridge.new" "$app/haas-bridge"
+  cp .build/release/haas-bridge "$APP_DIR/haas-bridge.new"
+  mv -f "$APP_DIR/haas-bridge.new" "$APP_DIR/haas-bridge"
 
   plutil -create xml1 "$plist"
   plutil -insert Label -string "$label" "$plist"
   plutil -insert ProgramArguments -array "$plist"
   i=0
-  for argument in "$app/haas-bridge" serve --model "$model/Haas-ja-v1.5-fp16" --port "$port"; do
+  for argument in "$APP_DIR/haas-bridge" serve --model "$APP_MODEL" --port "$port"; do
     plutil -insert "ProgramArguments.$i" -string "$argument" "$plist"
     i=$((i + 1))
   done
@@ -78,7 +70,7 @@ on)
 off)
   stop
   rm -f "$plist"
-  echo "自動起動を外しました。本体とモデルは $app に残っています。"
+  echo "自動起動を外しました。本体とモデルは $APP_DIR に残っています。"
   ;;
 status)
   if loaded; then echo "自動起動: 入"; else echo "自動起動: 切"; fi
